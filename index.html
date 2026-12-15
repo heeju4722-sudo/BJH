@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>변준현의 휴대폰</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200;400;500;700&family=Nanum+Myeongjo:wght@400;800&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+<style>
+:root {
+  --bg: #161114;
+  --bg2: #36252c;
+  --lie: #ff6b5e;
+  --gold: #e0b46a;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #d9cfc6;
+    --bg2: #efe6de;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #161114;
+  --bg2: #36252c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: radial-gradient(ellipse 80% 50% at 50% 0, var(--bg2), var(--bg) 75%) fixed, var(--bg);
+  font-family: 'Noto Sans KR', system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  color: #f2f2f5;
+}
+
+main {
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 10px 12px 24px;
+}
+
+#meta {
+  text-align: center;
+  font-size: 12.5px;
+  color: #b4a59f;
+  margin: 2px 0 6px;
+  letter-spacing: -0.01em;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  color: inherit;
+  background: none;
+}
+
+/* 스마트폰 외형 프레임 */
+.phone {
+  height: min(790px, calc(100vh - 82px));
+  min-height: 570px;
+  border-radius: 46px;
+  background: #070709;
+  padding: 9px;
+  box-shadow: 0 24px 64px #000c, 0 0 0 2px #2b2b34, inset 0 0 0 2px #1a1a22;
+  position: relative;
+}
+
+.screen {
+  position: relative;
+  height: 100%;
+  border-radius: 38px;
+  overflow: hidden;
+  background: #0c1016;
+  color: #f2f2f5;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen.light {
+  background: #f6f1e6;
+  color: #2b2622;
+}
+
+.isl {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 92px;
+  height: 25px;
+  margin-left: -46px;
+  background: #000;
+  border-radius: 14px;
+  z-index: 12;
+}
+
+.sb {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 24px 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  z-index: 10;
+  height: 40px;
+  align-items: center;
+}
+
+.sb-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sb i {
+  font-style: normal;
+  font-weight: 400;
+  opacity: .9;
+}
+
+.bat {
+  color: #ff5a4d;
+}
+
+.aud-btn {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ffffff1f;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.screen.light .aud-btn {
+  background: #00000014;
+  color: #2b2622;
+}
+
+#bd {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+  scrollbar-width: none;
+}
+
+#bd::-webkit-scrollbar {
+  display: none;
+}
+
+.hb {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.hb button {
+  width: 120px;
+  height: 5px;
+  border-radius: 3px;
+  background: #fff9;
+}
+
+.light .hb button {
+  background: #0007;
+}
+
+.lat {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+}
+
+/* 1. 잠금 화면 */
+.lock {
+  position: absolute;
+  inset: 0;
+  padding: 28px 18px 24px;
+  background: linear-gradient(180deg, #10152c 0%, #382747 56%, #885658 100%);
+  text-align: center;
+  cursor: pointer;
+}
+
+.city {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  background: #0a0b14;
+  clip-path: polygon(0 38%,6% 38%,6% 12%,13% 12%,13% 45%,20% 45%,20% 22%,28% 22%,28% 5%,34% 5%,34% 40%,42% 40%,42% 18%,50% 18%,50% 50%,58% 50%,58% 10%,66% 10%,66% 34%,74% 34%,74% 20%,82% 20%,82% 48%,90% 48%,90% 25%,100% 25%,100% 100%,0 100%);
+}
+
+.city::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#ffd98a 1px, transparent 1.5px) 0 0 / 14px 18px;
+  opacity: .5;
+}
+
+.lock .date {
+  margin: 22px 0 0;
+  font-size: 15px;
+  opacity: .9;
+}
+
+.clock {
+  font-size: 74px;
+  font-weight: 200;
+  margin: 0;
+  line-height: 1.08;
+}
+
+.notes {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  position: relative;
+}
+
+.nt {
+  background: #ffffff24;
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 9px 13px;
+  font-size: 12.5px;
+  line-height: 1.42;
+  animation: drop .5s both;
+  border: 1px solid #ffffff1a;
+}
+
+.nt b {
+  display: block;
+  font-size: 11.5px;
+  opacity: .8;
+  margin-bottom: 2px;
+}
+
+.sw {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  font-size: 13px;
+  opacity: .8;
+  animation: bl 2s infinite;
+}
+
+.lk2 {
+  position: absolute;
+  bottom: 20px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.lk2 span {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #0006;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+}
+
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-14px); }
+}
+
+@keyframes bl {
+  50% { opacity: .28; }
+}
+
+/* 비밀번호 패드 & 이름 설정 */
+.pass {
+  padding: 28px 26px;
+  text-align: center;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pass h3 {
+  font-weight: 500;
+  margin: 6px 0 14px;
+  font-size: 18px;
+}
+
+.dots {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.dots i {
+  width: 13px;
+  height: 13px;
+  border: 2px solid #fffc;
+  border-radius: 50%;
+  transition: background .15s;
+}
+
+.dots i.on {
+  background: #fff;
+}
+
+.pass .hint {
+  min-height: 20px;
+  font-size: 12.5px;
+  color: var(--gold);
+  margin: 0 0 14px;
+}
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 68px);
+  gap: 14px;
+  justify-content: center;
+}
+
+.pad button {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #ffffff1c;
+  font-size: 25px;
+  font-weight: 300;
+  transition: background .12s, transform .1s;
+}
+
+.pad button:active {
+  background: #fff5;
+  transform: scale(.95);
+}
+
+.shake {
+  animation: sh .4s;
+}
+
+@keyframes sh {
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+/* 홈 화면 */
+.home {
+  padding: 6px 16px 6px;
+  min-height: 100%;
+  background: linear-gradient(180deg, #1d2942 0%, #372943 56%, #593845 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.wg {
+  background: #ffffff1d;
+  border: 1px solid #ffffff1a;
+  border-radius: 22px;
+  padding: 13px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.wg-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.wg .lat {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.wg small {
+  opacity: .75;
+  font-size: 12px;
+}
+
+.wg em {
+  font-style: normal;
+  font-size: 11px;
+  opacity: .68;
+  margin-top: 5px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px 8px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  position: relative;
+}
+
+.ic {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #fff;
+  box-shadow: 0 4px 10px #0005;
+}
+
+.bdg {
+  position: absolute;
+  top: -4px;
+  right: 3px;
+  background: #ff3b30;
+  border-radius: 9px;
+  font-size: 11px;
+  min-width: 18px;
+  padding: 0 5px;
+  line-height: 18px;
+  font-weight: 700;
+}
+
+.dock {
+  margin: auto 0 6px;
+  background: #ffffff24;
+  border: 1px solid #ffffff1a;
+  border-radius: 26px;
+  padding: 11px 10px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.dec {
+  margin: 16px auto 4px;
+  background: #fff;
+  color: #181820;
+  border-radius: 22px;
+  padding: 10px 18px;
+  font-weight: 700;
+  font-size: 13.5px;
+  box-shadow: 0 6px 20px #0006;
+  animation: bl 2.4s infinite;
+}
+
+/* 앱 공통 헤더 및 리스트 */
+.hd {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  padding: 4px 12px 8px;
+  border-bottom: 1px solid #ffffff16;
+  position: sticky;
+  top: 0;
+  background: #0c1016ee;
+  backdrop-filter: blur(8px);
+  z-index: 6;
+}
+
+.light .hd {
+  border-color: #00000014;
+  background: #f6f1e6ee;
+}
+
+.hd b {
+  text-align: center;
+  font-size: 15.5px;
+}
+
+.bk {
+  font-size: 30px;
+  line-height: 1;
+  text-align: left;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #ffffff10;
+  width: 100%;
+  text-align: left;
+  transition: background .15s;
+}
+
+.row:hover {
+  background: #ffffff08;
+}
+
+.av {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #3a4258;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  flex: none;
+}
+
+.row small {
+  display: block;
+  opacity: .62;
+  font-size: 12px;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.row .tm {
+  margin-left: auto;
+  font-size: 11px;
+  opacity: .52;
+  text-align: right;
+  flex: none;
+}
+
+.miss {
+  color: var(--lie);
+}
+
+/* 톡(메신저) */
+.chat {
+  padding: 12px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.b {
+  max-width: 80%;
+  padding: 9px 13px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.48;
+  animation: pop .35s both;
+  animation-delay: var(--d);
+}
+
+.skip .b {
+  animation: none;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(8px) scale(.96); }
+}
+
+.b.l {
+  background: #282f3e;
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+}
+
+.b.r {
+  background: #f3d34a;
+  color: #2a2410;
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+}
+
+.b.del {
+  background: transparent;
+  border: 1px dashed #ffffff40;
+  color: #ffffff75;
+  font-style: italic;
+  font-size: 12.5px;
+}
+
+.b.r.del {
+  border-color: #f3d34a80;
+  color: #f3d34ab0;
+}
+
+.lie {
+  text-decoration: underline wavy var(--lie);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  padding: 0 2px;
+  border-radius: 4px;
+}
+
+.lie.caught {
+  text-decoration: none;
+  background: #ff6b5e42;
+  box-shadow: inset 0 0 0 1px #ff6b5e88;
+}
+
+.day {
+  align-self: center;
+  font-size: 11px;
+  opacity: .52;
+  margin: 6px 0;
+}
+
+.inp {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid #ffffff16;
+  align-items: center;
+  position: sticky;
+  bottom: 0;
+  background: #0c1016f5;
+  backdrop-filter: blur(8px);
+  z-index: 5;
+}
+
+.inp div {
+  flex: 1;
+  background: #1b2130;
+  border-radius: 20px;
+  padding: 9px 14px;
+  font-size: 13.5px;
+  color: #ffffff85;
+}
+
+.inp div.dr {
+  color: #fffd;
+  cursor: pointer;
+}
+
+.inp span {
+  font-size: 11px;
+  color: var(--gold);
+  margin-left: 4px;
+}
+
+.typ {
+  display: flex;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.typ i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff9;
+  animation: ty 1s infinite;
+}
+
+.typ i:nth-child(2) { animation-delay: .15s; }
+.typ i:nth-child(3) { animation-delay: .3s; }
+
+@keyframes ty {
+  40% { transform: translateY(-5px); opacity: .4; }
+}
+
+/* 숨겨진 속마음 메모지 팝업 */
+.pop {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 58px;
+  background: #f6e27a;
+  color: #3b3320;
+  border-radius: 4px;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  line-height: 1.58;
+  box-shadow: 2px 8px 20px #0009;
+  transform: rotate(-1deg);
+  z-index: 16;
+  animation: pop .3s both;
+  cursor: pointer;
+}
+
+.pop b {
+  display: block;
+  font-size: 11.5px;
+  margin-bottom: 4px;
+  opacity: .8;
+}
+
+.pop::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 60px;
+  height: 16px;
+  margin-left: -30px;
+  background: #fff8;
+  transform: rotate(3deg);
+}
+
+.pop::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: #3b3320;
+  animation: bar var(--ms, 5s) linear both;
+}
+
+@keyframes bar {
+  from { width: 100%; }
+  to { width: 0; }
+}
+
+.pop.out, .bnr.out {
+  animation: pout .45s forwards;
+}
+
+@keyframes pout {
+  to { opacity: 0; transform: translateY(10px); }
+}
+
+/* 상단 알림 배너 */
+.bnr {
+  position: absolute;
+  top: 44px;
+  left: 10px;
+  right: 10px;
+  background: #f4f4f8f5;
+  color: #1a1a22;
+  border-radius: 18px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  z-index: 30;
+  box-shadow: 0 8px 24px #0009;
+  animation: drop .4s both;
+  cursor: pointer;
+}
+
+.bnr b {
+  display: block;
+  font-size: 11.5px;
+  opacity: .65;
+  margin-bottom: 2px;
+}
+
+/* 갤러리 */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 3px;
+}
+
+.tile {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 6px;
+  font-size: 11px;
+  color: #fffd;
+  position: relative;
+}
+
+.tile big {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  opacity: .55;
+}
+
+.tile.del {
+  filter: grayscale(1) brightness(.6);
+  outline: 1px dashed #fff6;
+}
+
+.tile.vid::after {
+  content: "0:07";
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  font-size: 10px;
+  background: #0008;
+  border-radius: 8px;
+  padding: 0 6px;
+}
+
+.cap {
+  position: absolute;
+  inset: 0;
+  background: #000d;
+  backdrop-filter: blur(6px);
+  z-index: 15;
+  padding: 56px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.7;
+  animation: pop .25s both;
+  cursor: pointer;
+}
+
+.cap small {
+  opacity: .62;
+  font-size: 12px;
+}
+
+/* 메모 / 캘린더 / 검색 / 상세 시트 */
+.memo {
+  font-family: 'Nanum Myeongjo', serif;
+  padding: 16px 20px 30px;
+  line-height: 2;
+}
+
+.memo h4 {
+  font-size: 18.5px;
+  margin: 0 0 8px;
+  font-weight: 800;
+}
+
+.memo p {
+  margin: 0;
+  font-size: 14.5px;
+  background: repeating-linear-gradient(transparent 0 28px, #0001 28px 29px);
+}
+
+.memo s {
+  opacity: .55;
+}
+
+.memo .rdmark {
+  color: #b33a2a;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.mrow {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 18px;
+  border-bottom: 1px solid #00000014;
+  font-family: 'Nanum Myeongjo', serif;
+}
+
+.mrow:hover {
+  background: #00000007;
+}
+
+.mrow small {
+  display: block;
+  opacity: .62;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.calg {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  padding: 10px 14px;
+  gap: 4px 0;
+  font-size: 13.5px;
+}
+
+.calg span {
+  padding: 6px 0;
+  border-radius: 50%;
+  width: 34px;
+  margin: auto;
+}
+
+.calg .t {
+  background: #e25b4a;
+  color: #fff;
+  font-weight: 700;
+}
+
+.calg .h {
+  border: 2px solid #e25b4a;
+  color: #e25b4a;
+  font-weight: 700;
+}
+
+.ev {
+  padding: 10px 16px;
+  border-left: 4px solid #e25b4a;
+  margin: 7px 14px;
+  background: #ffffff0f;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.ev small {
+  display: block;
+  opacity: .65;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.ev.gone {
+  border-color: #888;
+  opacity: .65;
+}
+
+.ev.gone b {
+  text-decoration: line-through;
+}
+
+.wb {
+  padding: 12px 16px;
+  border-bottom: 1px solid #ffffff10;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.wb small {
+  display: block;
+  opacity: .52;
+  font-size: 11.5px;
+  margin-top: 2px;
+}
+
+.sec {
+  margin: 12px 14px;
+  padding: 11px 14px;
+  border: 1px dashed #ffffff42;
+  border-radius: 12px;
+  font-size: 13px;
+  opacity: .85;
+  line-height: 1.45;
+}
+
+button.sec {
+  display: block;
+  width: calc(100% - 28px);
+  text-align: left;
+}
+
+.detail-card {
+  margin: 14px;
+  padding: 16px;
+  border-radius: 18px;
+  background: #ffffff10;
+  border: 1px solid #ffffff18;
+  line-height: 1.65;
+  font-size: 13.8px;
+}
+
+.detail-card h4 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--gold);
+}
+
+.detail-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.detail-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* 엔딩 화면 */
+.endp {
+  padding: 32px 22px 16px;
+  position: relative;
+  line-height: 1.82;
+  font-size: 14.8px;
+}
+
+.endp h2 {
+  font-family: 'Nanum Myeongjo', serif;
+  font-size: 22px;
+  letter-spacing: .04em;
+  margin: 0 0 12px;
+  font-weight: 800;
+}
+
+.stamp {
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  border: 3px double var(--lie);
+  color: var(--lie);
+  padding: 2px 10px;
+  font-size: 15px;
+  font-weight: 700;
+  transform: rotate(-9deg);
+  animation: st .4s .6s both;
+  opacity: 0;
+}
+
+@keyframes st {
+  from { opacity: 0; transform: scale(2.2) rotate(-9deg); }
+  to { opacity: .92; transform: scale(1) rotate(-9deg); }
+}
+
+.btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 18px 22px;
+}
+
+.btns button {
+  background: #ffffff1c;
+  border: 1px solid #ffffff18;
+  border-radius: 14px;
+  padding: 13px 15px;
+  text-align: left;
+  font-size: 13.8px;
+  line-height: 1.48;
+  transition: background .15s;
+}
+
+.btns button:hover {
+  background: #ffffff30;
+}
+
+.toast {
+  position: absolute;
+  bottom: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000000e6;
+  color: #fff;
+  border: 1px solid #ffffff22;
+  border-radius: 16px;
+  padding: 9px 16px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  z-index: 25;
+  animation: pop .3s both;
+  max-width: 86%;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .b, .nt, .pop, .stamp, .sw, .dec {
+    animation: none;
+    opacity: 1;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+  <div id="meta"></div>
+  <div class="phone">
+    <div class="screen" id="scr">
+      <div class="isl"></div>
+      <div class="sb">
+        <span id="clk">23:47</span>
+        <div class="sb-right">
+          <button type="button" class="aud-btn" id="audBtn" onclick="toggleAudio()" aria-label="소리 전환">♪ ON</button>
+          <i><span class="bat">14%</span> ▮</i>
+        </div>
+      </div>
+      <div id="bd"></div>
+      <div class="hb"><button type="button" onclick="goHome()" aria-label="홈"></button></div>
+    </div>
+  </div>
+</main>
+<script>
+// 전역 상태 및 로컬스토리지 엔딩 기록 관리
+var NAME = "너";
+var seen = {};
+var caught = {};
+var found = {};
+var unl = false;
+var pins = "";
+var bad = 0;
+var tm = [];
+var muted = false;
+
+try {
+  found = JSON.parse(localStorage.getItem("phone_end_v3") || "{}");
+} catch (e) {}
+
+var scr = document.getElementById("scr");
+var bd = document.getElementById("bd");
+
+function f(s) {
+  return String(s).replace(/\{n\}/g, NAME);
+}
+
+function clr() {
+  tm.forEach(clearTimeout);
+  tm = [];
+}
+
+function show(h, light) {
+  clr();
+  scr.className = "screen" + (light ? " light" : "");
+  bd.innerHTML = h;
+  bd.scrollTop = 0;
+  meta();
+}
+
+function meta() {
+  document.getElementById("meta").textContent =
+    "거짓말 " + Object.keys(caught).length + "/6 · 둘러본 곳 " + Object.keys(seen).length + "/6 · 엔딩 " + Object.keys(found).length + "/3";
+}
+
+function toast(t) {
+  var old = scr.querySelector(".toast");
+  if (old) old.remove();
+  var e = document.createElement("div");
+  e.className = "toast";
+  e.textContent = t;
+  scr.appendChild(e);
+  setTimeout(function () {
+    if (e.parentNode) e.remove();
+  }, 2300);
+}
+
+// WebAudio 피아노/베이스 루프, 노이즈 질감, 효과음 합성
+var AC, master, mg, nb, bar = 0;
+var CH = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];
+
+function mtof(m) {
+  return 440 * Math.pow(2, (m - 69) / 12);
+}
+
+function updateAudioBtn() {
+  var btn = document.getElementById("audBtn");
+  if (!btn) return;
+  btn.textContent = muted ? "♪ OFF" : "♪ ON";
+}
+
+function toggleAudio() {
+  initAudio();
+  muted = !muted;
+  if (master && AC) {
+    master.gain.setTargetAtTime(muted ? 0.0001 : 0.9, AC.currentTime, 0.04);
+  }
+  updateAudioBtn();
+  if (!muted) sfx("tick");
+}
+
+function initAudio() {
+  try {
+    if (AC) {
+      if (AC.state === "suspended") AC.resume();
+      return;
+    }
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return;
+    AC = new C();
+    master = AC.createGain();
+    master.gain.value = muted ? 0.0001 : 0.9;
+    master.connect(AC.destination);
+
+    mg = AC.createGain();
+    mg.gain.value = 0.36;
+    var lp = AC.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 1150;
+    mg.connect(lp);
+    lp.connect(master);
+
+    nb = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate);
+    var d = nb.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+
+    var s = AC.createBufferSource();
+    s.buffer = nb;
+    s.loop = true;
+    var fl = AC.createBiquadFilter();
+    fl.type = "lowpass";
+    fl.frequency.value = 680;
+    var g = AC.createGain();
+    g.gain.value = 0.018;
+    s.connect(fl);
+    fl.connect(g);
+    g.connect(master);
+    s.start();
+
+    playBar();
+    setInterval(playBar, 4000);
+  } catch (e) {}
+}
+
+function tone(fr, t, d, v, ty) {
+  if (!AC || muted) return;
+  var o = AC.createOscillator();
+  var g = AC.createGain();
+  o.type = ty || "triangle";
+  o.frequency.value = fr;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(v, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g);
+  g.connect(mg);
+  o.start(t);
+  o.stop(t + d + 0.05);
+}
+
+function playBar() {
+  if (!AC || muted) return;
+  var t = AC.currentTime + 0.1;
+  var c = CH[bar++ % 4];
+  var o = [0, 2, 1, 2, 0, 1, 2, 1];
+  for (var k = 0; k < 8; k++) {
+    tone(mtof(c[o[k]] + 12), t + k * 0.5, 1.5, 0.085);
+  }
+  tone(mtof(c[0] - 24), t, 3.8, 0.18, "sine");
+}
+
+function blip(fr, d, v, ty, at) {
+  if (!AC || muted) return;
+  var t = AC.currentTime + (at || 0);
+  var o = AC.createOscillator();
+  var g = AC.createGain();
+  o.type = ty || "sine";
+  o.frequency.setValueAtTime(fr, t);
+  g.gain.setValueAtTime(v, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + d);
+  o.connect(g);
+  g.connect(master);
+  o.start(t);
+  o.stop(t + d + 0.02);
+}
+
+function burst(f1, f2, d, v) {
+  if (!AC || !nb || muted) return;
+  var t = AC.currentTime;
+  var s = AC.createBufferSource();
+  s.buffer = nb;
+  var fl = AC.createBiquadFilter();
+  fl.type = "bandpass";
+  fl.frequency.setValueAtTime(f1, t);
+  fl.frequency.exponentialRampToValueAtTime(f2, t + d);
+  var g = AC.createGain();
+  g.gain.setValueAtTime(v, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + d);
+  s.connect(fl);
+  fl.connect(g);
+  g.connect(master);
+  s.start(t, Math.random(), d + 0.05);
+}
+
+function sfx(k) {
+  if (!AC || muted) return;
+  if (k === "tick") blip(1180, 0.03, 0.065, "square");
+  if (k === "key") blip(690 + Math.random() * 80, 0.07, 0.11, "sine");
+  if (k === "bad") {
+    blip(160, 0.18, 0.22, "square");
+    blip(140, 0.2, 0.22, "square", 0.22);
+    try { navigator.vibrate(200); } catch (e) {}
+  }
+  if (k === "ok") {
+    blip(523, 0.18, 0.13);
+    blip(659, 0.18, 0.13, "sine", 0.1);
+    blip(784, 0.3, 0.13, "sine", 0.2);
+  }
+  if (k === "msg") {
+    blip(880, 0.12, 0.12);
+    blip(1175, 0.2, 0.1, "sine", 0.09);
+  }
+  if (k === "found") {
+    blip(660, 0.25, 0.14);
+    blip(990, 0.35, 0.12, "sine", 0.12);
+  }
+  if (k === "swipe") burst(600, 2400, 0.24, 0.22);
+  if (k === "stamp") blip(110, 0.35, 0.36, "sine", 0.55);
+}
+
+document.addEventListener("click", function (e) {
+  if (e.target.closest(".app,.row,.tile,.mrow,.bk,.btns button")) sfx("tick");
+});
+
+// 1. 잠금 화면 (4월 11일 23:47)
+function lock() {
+  unl = false;
+  pins = "";
+  bad = 0;
+  show(
+    '<div class="lock" onclick="pass()">' +
+      '<div class="city"></div>' +
+      '<p class="date">4월 11일 · 2년 전 카페 그날의 전야</p>' +
+      '<p class="clock">23:47</p>' +
+      '<div class="notes">' +
+        '<div class="nt" style="animation-delay:.35s"><b>이정민 (191cm · 의약연구원) · 지금</b>그날 술자리에서 걔 다 들었어. 너 아직도 모르지? 내일 걔 오면 내가 가만 안 있어.</div>' +
+        f('<div class="nt" style="animation-delay:.85s"><b>{n} ♡ · 23:31</b>내일 2주년이네 :) 푹 자고 내일 봐!</div>') +
+        '<div class="nt" style="animation-delay:1.35s"><b>아틀리에 선 · 건축사무소 · 22:10</b>준현 씨(25 · 건축가), 내일 2주년이라면서요. 도면 수정은 월요일에 합시다.</div>' +
+      '</div>' +
+      '<div class="lk2"><span>◐</span><span>◙</span></div>' +
+      '<p class="sw" style="bottom:32px">화면을 눌러 잠금 해제</p>' +
+    '</div>'
+  );
+}
+
+// 2. 암호 패드 (0412)
+function pass() {
+  initAudio();
+  sfx("swipe");
+  var k = "";
+  for (var i = 1; i <= 9; i++) {
+    k += '<button type="button" onclick="key(\'' + i + '\')">' + i + '</button>';
+  }
+  k += '<span></span><button type="button" onclick="key(\'0\')">0</button><button type="button" onclick="pins=\'\';drawDots()" style="font-size:13.5px">지우기</button>';
+  show(
+    '<div class="pass">' +
+      '<h3>암호 입력</h3>' +
+      '<div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>' +
+      '<p class="hint" id="hint">얼굴 인식 실패 · 4자리 암호를 입력하세요</p>' +
+      '<div class="pad">' + k + '</div>' +
+    '</div>'
+  );
+}
+
+function drawDots() {
+  document.querySelectorAll("#dots i").forEach(function (d, i) {
+    d.className = i < pins.length ? "on" : "";
+  });
+}
+
+function key(d) {
+  if (pins.length >= 4) return;
+  pins += d;
+  sfx("key");
+  drawDots();
+  if (pins.length === 4) {
+    if (pins === "0412") {
+      sfx("ok");
+      setTimeout(askName, 280);
+    } else {
+      bad++;
+      sfx("bad");
+      var d2 = document.getElementById("dots");
+      if (d2) d2.classList.add("shake");
+      setTimeout(function () {
+        pins = "";
+        pass();
+        var h = document.getElementById("hint");
+        if (h && bad) {
+          h.textContent = bad > 1
+            ? "힌트 · 2년 전 카페에서 처음 만난 월일 (0412)"
+            : "틀렸어요. 2년 전 카페에서 처음 만난 날 네 자리.";
+        }
+      }, 420);
+    }
+  }
+}
+
+// 3. 이름 입력 화면
+function askName() {
+  show(
+    '<div class="pass">' +
+      '<h3>이 폰을 쥔 사람은</h3>' +
+      '<div class="dots"></div>' +
+      '<p style="font-size:13px;opacity:.68;margin:0 0 18px;line-height:1.5">변준현(25 · 188cm · 건축가)의 연락처에<br>저장된 당신의 이름을 입력하세요.</p>' +
+      '<input id="nm" maxlength="8" placeholder="이름 입력" style="font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid #fff4;background:#fff1;color:#fff;text-align:center;font-size:18px"><br><br>' +
+      '<button type="button" onclick="saveName()" style="background:#fff;color:#111;border-radius:22px;padding:11px 26px;font-weight:700">저장하고 열기</button>' +
+    '</div>'
+  );
+}
+
+function saveName() {
+  var inp = document.getElementById("nm");
+  NAME = (inp && inp.value.trim()) ? inp.value.trim() : "너";
+  home();
+}
+
+// 4. 홈 화면 & 위젯 & 보조 앱 상세 뷰
+function ico(id, nm, c, g, b) {
+  return '<button type="button" class="app" onclick="openApp(\'' + id + '\')">' +
+    '<span class="ic" style="background:' + c + '">' + g + '</span>' +
+    nm +
+    (b ? '<span class="bdg">' + b + '</span>' : '') +
+    '</button>';
+}
+
+function goHome() {
+  if (unl) home();
+}
+
+function home() {
+  unl = true;
+  startTick();
+  var n = Object.keys(seen).length;
+  show(
+    '<div class="home">' +
+      '<div class="wg">' +
+        '<div class="wg-top"><span class="lat">D-1 · 04.12</span><small>2주년 전날</small></div>' +
+        '<b style="font-weight:500;margin-top:4px">' + f("{n} ♡") + '</b>' +
+        '<small>2년 전 카페에서 처음 만난 날까지 하루</small>' +
+        '<em>방해 금지 · 허용: 이정민(191cm), ' + NAME + ' ♡</em>' +
+      '</div>' +
+      '<div class="grid">' +
+        ico("memo", "메모", "#e8c25a", "✎") +
+        ico("cal", "캘린더", "#e25b4a", "12") +
+        ico("map", "지도", "#4a8f6a", "⌖") +
+        ico("mus", "음악", "#b0489a", "♪") +
+        ico("wea", "날씨", "#4a7fc0", "☁") +
+        ico("set", "설정", "#777", "⚙") +
+        ico("arc", "도면", "#3d5266", "△") +
+        ico("hl", "건강", "#d85a7a", "♥") +
+      '</div>' +
+      (n >= 3 ? '<button type="button" class="dec" onclick="decide()">화장실 문소리가 들린다 · 이제 어떻게 할까</button>' : '') +
+      '<div class="dock">' +
+        ico("call", "", "#3aa86a", "☎", 4) +
+        ico("talk", "", "#f3d34a", "…", 3) +
+        ico("web", "", "#4a6fd0", "◎") +
+        ico("gal", "", "#c9733a", "▦") +
+      '</div>' +
+    '</div>'
+  );
+}
+
+var SUB_APPS = {
+  map: {
+    title: "지도 · 최근 동선",
+    items: [
+      ["어젯밤 22:40 ~ 23:21", "{n}의 집 앞 편의점 앞을 41분간 서성임. 어두운 자켓 차림으로 뜯어진 엄지손톱을 만지작거림."],
+      ["11월 3일 21:15", "바 ‘늦은 밤’ 인근 골목. {n}이 서프라이즈로 왔다가 돌아선 뒤 정민과 191cm 큰 키의 뒷모습이 겹쳐 찍힌 구간."],
+      ["04월 12일 (2년 전)", "첫 만남 카페. 좁은 창가 자리에서 {n}이 시럽 없이 아메리카노를 마시던 곳."]
+    ]
+  },
+  mus: {
+    title: "음악 · 비공개 플레이리스트",
+    items: [
+      ["‘{n}’ · 18곡", "한 번도 공유하지 않은 목록. 2년 전 카페에서 흐르던 재즈 피아노 곡이 첫 트랙에 고정되어 있다."],
+      ["이정민이 보낸 링크", "“너 요즘 잠 못 자는 것 같아서. 한적한 산책로 걸을 때 틀어둬.” — 넉넉한 후드티를 건네던 날 함께 온 곡."]
+    ]
+  },
+  wea: {
+    title: "날씨 · 4월 12일 예보",
+    items: [
+      ["내일 4/12 · 맑음 19°C", "2년 전 처음 만난 날과 비슷한 바람과 햇살. 우산은 필요 없다."],
+      ["정민의 메모 태그", "“밤공기 차가워졌어. 얇은 셔츠만 입지 말고 후드티·외투 챙겨.”"]
+    ]
+  },
+  set: {
+    title: "설정 · 화면 시간 및 알림",
+    items: [
+      ["대화방 확인 빈도", "{n}과의 대화방을 하루 평균 47번 열어 봄. 막상 보내지 못한 임시 저장이 쌓여 있다."],
+      ["방해 금지 예외", "이정민(10년 지기 · 의약연구원), {n} ♡ — 늦은 밤에도 놓치지 않으려 열어둔 목록."]
+    ]
+  },
+  arc: {
+    title: "도면 · 건축사무소 작업 노트",
+    items: [
+      ["프로젝트: ‘작은 카페’", "25세 건축가 변준현(188cm)의 작업 파일. 셔츠 소매를 걷어 올린 채 좁은 창가 자리의 조도와 시야각을 수십 번 수정했다."],
+      ["레이어 메모", "“대체품이라 말하면서도 이 구석만은 지우지 못한다.”"]
+    ]
+  },
+  hl: {
+    title: "건강 · 심박 및 습관 기록",
+    items: [
+      ["23:31 이후 심박수", "114 bpm 상승 기록. 초조하고 불안할 때마다 손톱을 물어뜯는 버릇이 반복된다."],
+      ["정민의 한마디", "“의약 연구원 기준으로 봐도 넌 지금 스트레스가 극심해. 손톱 피 나기 전에 그만해.”"]
+    ]
+  }
+};
+
+function openSubApp(id) {
+  var d = SUB_APPS[id];
+  if (!d) return;
+  sfx("swipe");
+  show(
+    '<div class="hd"><button type="button" class="bk" onclick="home()">‹</button><b>' + f(d.title) + '</b><span></span></div>' +
+    '<div class="detail-card">' +
+      '<h4>' + f(d.title) + '</h4>' +
+      d.items.map(function (it) {
+        return '<div class="detail-item"><b>' + f(it[0]) + '</b><br><span style="opacity:.82">' + f(it[1]) + '</span></div>';
+      }).join("") +
+    '</div>'
+  );
+}
+
+function openApp(id) {
+  if (SUB_APPS[id]) {
+    openSubApp(id);
+    return;
+  }
+  seen[id] = 1;
+  sfx("swipe");
+  ({ memo: memo, cal: cal, call: call, talk: talk, web: web, gal: gal })[id]();
+}
+
+// 5. 톡(메신저) — 6개의 거짓말/자기합리화 구절 포함
+var JM = [
+  ["day", "어젯밤 01:12 · 술자리 이후"],
+  ["l", "10년 친구로서 똑바로 말해라. 너 진짜 {n}한테 미안하지도 않냐"],
+  ["r", "어차피 대체재일 뿐인데 뭘 그렇게 진지하냐", "입으로는 가볍게 넘겼지만 엄지손톱 끝이 붉게 뜯겨 있었다. 이정민의 눈빛이 차갑게 굳었다."],
+  ["l", "야. 그날 바 ‘늦은 밤’ 문 앞에 서프라이즈 케이크 들고 걔 와 있었던 거 너만 몰라"],
+  ["r", "…뭐?"],
+  ["l", "네가 ‘첫사랑 닮은 대체품’이라고 웃으면서 말하는 거 걔가 다 들었다고. 나만 눈 마주쳤어. 그 애가 아무 말 없이 돌아서는데 내가 다 죽을 맛이었다"],
+  ["r", "거짓말하지 마. 걔가 왔으면 나한테 울면서 따졌겠지. 서운하면 항상 먼저 말했으니까", "‘예민하게 굴지 마’라며 서운함을 억누르게 만들었던 건 준현 본인이었다."],
+  ["l", "안 울었어. 그날 이후로 걔가 너한테 서운하단 말 한 번이라도 한 적 있냐?"],
+  ["r", "…그냥 내가 바쁘니까 배려해 주는 거겠지", "그날 이후 {n}은 울지도, 매달리지도 않았다. 준현은 그 담담한 선 긋기가 두려웠다."],
+  ["l", "의약 연구원인 내가 봐도 걔 요즘 잠 못 자서 수척해졌더라. 편의점 앞에서 감기약 쥐여 줄 때 손이 얼음장이었어"],
+  ["r", "정민아, 그만해. 걔는 내 사람이야. 내일 2주년 반지도 준비했어", "사실은 {n} 고유의 다정함과 커피 취향까지 전부 마음속에 새기고 있었다."],
+  ["l", "내일 걔가 너한테 이별 말하면, 그때는 나도 친구 의리 따위 안 지킨다. 손톱 그만 물어뜯어."],
+  ["typ"]
+];
+
+var ME = [
+  ["day", "서프라이즈 술자리 다음 날 · 11월 4일"],
+  ["l", "어제 바 ‘늦은 밤’ 근처 지나가다가 잠깐 들르려 했어. 즐거워 보여서 그냥 왔어."],
+  ["r", "아, 어제? 정민이랑 급하게 일 얘기할 게 있어서. 미리 말하지 그랬어.", "그날 셔츠 소매를 걷어 올린 채 웃으며 ‘첫사랑 닮은 대체품’이라 말하던 밤이었다."],
+  ["l", "괜찮아. 요즘 내가 좀 예민했나 봐."],
+  ["r", "예민하게 굴지 마. 내가 잘할게. 바빠서 신경 못 써줘서 미안해.", "서운함을 말할 때마다 꺼내던 회피였다. 이 말 이후 {n}은 서운함을 삼키며 선을 긋기 시작했다."],
+  ["r", "정민이가 너 걱정돼서 약이라도 챙겨주라더라. 난 일이 너무 밀려서…", "정작 필요한 순간 바쁘다는 핑계를 대면서도, 정민이 {n}을 챙기는 모습엔 마음이 쓰였다."],
+  ["rdel", "삭제된 메시지입니다"],
+  ["day", "오늘 23:31"],
+  ["l", "내일 2주년이네 :) 푹 자고 내일 봐!"]
+];
+
+var drafts = [
+  "미안해, 사실은 처음부터 네가 좋았어.",
+  "대체품 아니었어. 네 웃음이, 네 고유의 다정함이 전부였어.",
+  "내가 너무 이기적이었어. 헤어지자고 하면 나 어떡해…"
+];
+var draftIdx = 0;
+
+function cycleDraft() {
+  draftIdx = (draftIdx + 1) % drafts.length;
+  toast("임시 저장 (" + (draftIdx + 1) + "/3): “" + drafts[draftIdx] + "”");
+}
+
+function talk() {
+  show(
+    '<div class="hd"><button type="button" class="bk" onclick="home()">‹</button><b>톡</b><span></span></div>' +
+    '<button type="button" class="row" onclick="chat(JM,\'이정민 (10년 지기)\',\'jm\')"><span class="av" style="background:#2d3e52">민</span><div>이정민<small>내일 걔가 이별 말하면 나도 친구 의리 안 지킨다</small></div><span class="tm">어젯밤<br><span class="bdg" style="position:static;display:inline-block">2</span></span></button>' +
+    '<button type="button" class="row" onclick="chat(ME,NAME+\' ♡\',\'me\')"><span class="av" style="background:#6a4252">♡</span><div>' + f("{n} ♡") + '<small>내일 2주년이네 :) 푹 자고 내일 봐!</small></div><span class="tm">23:31<br><span class="bdg" style="position:static;display:inline-block">1</span></span></button>' +
+    '<button type="button" class="row" onclick="toast(\'191cm 큰 키에 후드티를 입은 정민이 편의점 앞에서 감기약과 따뜻한 음료를 챙긴 기록\')"><span class="av" style="background:#3a4a3f">약</span><div>중앙의약연구소 · 정민<small>뒷목 만지며 한숨 쉬다 걔 집 근처 약국 들름</small></div><span class="tm">어제</span></button>' +
+    '<button type="button" class="row" onclick="toast(\'아틀리에 선 건축사무소: 내일은 쉬세요, 준현 씨.\')"><span class="av">건</span><div>아틀리에 선 건축사무소<small>도면 최종본 올렸습니다</small></div><span class="tm">22:10</span></button>'
+  );
+}
+
+function chat(arr, title, key) {
+  var h = '<div class="hd"><button type="button" class="bk" onclick="talk()">‹</button><b>' + f(title) + '</b><span></span></div><div class="chat" id="ch" onclick="skipChat()">';
+  arr.forEach(function (m, k) {
+    var d = 'style="--d:' + (k * 0.65) + 's"';
+    var cid = key + "_" + k;
+    if (m[0] === "day") {
+      h += '<div class="day">' + m[1] + '</div>';
+    } else if (m[0] === "typ") {
+      h += '<div class="b l typ" ' + d + '><i></i><i></i><i></i></div>';
+    } else if (m[0] === "rdel") {
+      h += '<div class="b r del" ' + d + '>' + m[1] + '</div>';
+    } else {
+      var txt = f(m[1]);
+      if (m[2]) {
+        txt = '<span class="lie' + (caught[cid] ? " caught" : "") + '" onclick="lie(event,this,\'' + key + '\',' + k + ')">' + txt + '</span>';
+      }
+      h += '<div class="b ' + m[0] + '" ' + d + '>' + txt + '</div>';
+    }
+    if (m[0] !== "day") {
+      tm.push(setTimeout(function () { sfx("msg"); }, k * 650 + 140));
+    }
+  });
+  h += '</div>';
+  if (key === "me") {
+    h += '<div class="inp"><div class="dr" onclick="cycleDraft()">임시 저장 열람 · 눌러서 다음 문장 보기 <span>(3개)</span></div></div>';
+  } else {
+    h += '<div class="inp"><div>밑줄 친 말(거짓말·합리화)을 눌러 속마음을 확인하세요</div></div>';
+  }
+  var c = tm.slice();
+  show(h);
+  tm = c;
+}
+
+function skipChat() {
+  var c = document.getElementById("ch");
+  if (c) c.classList.add("skip");
+}
+
+var popT;
+function lie(ev, el, key, k) {
+  ev.stopPropagation();
+  var src = key === "me" ? ME : JM;
+  var raw = (src[k] && src[k][2]) || "";
+  var id = key + "_" + k;
+  if (!caught[id]) {
+    caught[id] = 1;
+    el.classList.add("caught");
+    sfx("found");
+    meta();
+  }
+  clearTimeout(popT);
+  var p = scr.querySelector(".pop");
+  if (p) p.remove();
+  var tx = f(raw);
+  var ms = Math.max(3600, 3200 + tx.length * 50);
+  var d = document.createElement("div");
+  d.className = "pop";
+  d.style.setProperty("--ms", ms + "ms");
+  d.innerHTML = "<b>들켜버린 속마음 · 곧 사라짐</b>" + tx;
+  d.onclick = function () { d.remove(); };
+  scr.appendChild(d);
+  popT = setTimeout(function () {
+    d.classList.add("out");
+    setTimeout(function () { if (d.parentNode) d.remove(); }, 460);
+  }, ms);
+}
+
+// 6. 최근 통화
+function call() {
+  var R = [
+    ["이정민 (191cm · 의약연구원)", "↗ 발신", "어젯밤 01:12", "2시간 4분 · 뒷목 만지며 한숨 쉬던 긴 통화", "av"],
+    [NAME + " ♡", "↙ 부재중 (3)", "11/3 21:40", "받지 않음 · 술자리에서 ‘대체품’이라 말하던 밤", "miss"],
+    [NAME + " ♡", "↙ 수신", "어제 22:05", "1분 12초 · 담담한 목소리에 먼저 끊지 못함", ""],
+    ["아틀리에 주얼리", "↗ 발신", "4/9", "1분 15초 · 2주년 반지 안쪽 각인 문의", ""],
+    ["바 ‘늦은 밤’", "↗ 발신", "11/4 00:20", "34초 · 서프라이즈 케이크 들고 왔던 손님 확인", ""],
+    ["음성 메모", "↙ 녹음됨", "어젯밤 02:55", "0:19 · “미안해… 내가 다 잘못했어” 혼자 중얼거림", ""]
+  ];
+  show(
+    '<div class="hd"><button type="button" class="bk" onclick="home()">‹</button><b>최근 통화</b><span></span></div>' +
+    R.map(function (r) {
+      return '<div class="row"><span class="av">☎</span><div class="' + (r[4] === "miss" ? "miss" : "") + '">' +
+        f(r[0]) + '<small>' + f(r[1]) + (r[3] ? ' · ' + f(r[3]) : '') + '</small></div><span class="tm">' + r[2] + '</span></div>';
+    }).join("")
+  );
+}
+
+// 7. 갤러리
+var G = [
+  ["#7a5c3c", "☕", "04.12", "2년 전 4월 12일 카페. 시럽 없이 아메리카노를 마시던 {n}의 첫 모습."],
+  ["#2e3b55", "☂", "07.21", "어두운 니트와 걷어 올린 셔츠 소매. 188cm 준현이 비 오는 골목에서 기다리던 날."],
+  ["#1f2a2f", "◐", "11.03", "술자리 서프라이즈로 왔다가 말없이 돌아선 {n}의 뒷모습. 정민이 찍어 보낸 기록."],
+  ["#5a3b3b", "♡", "01.09", "정민이 {n}에게 벗어준 넉넉한 후드티. 준현이 몰래 찍어두고 지우지 못했다."],
+  ["#3b4a3a", "▣", "03.28", "복숭아 알레르기 있는 {n} 대신 먹어주며 웃었던 날. 첫사랑과 다른 {n}만의 습관."],
+  ["#4a3a52", "✶", "04.09", "2주년 반지 케이스. ‘대체재’라 합리화하면서도 마음은 이미 {n}에게 기울어 있었다."],
+  ["#35404f", "▶", "04.20", "영상. {n}이 눈가에 주름을 접으며 웃는 7초. 닮은 잔상이 아닌 {n} 고유의 온도."],
+  ["#4a4036", "▤", "06.02", "세 번째 데이트 영수증. 서운함을 삼키며 먼저 배려해 주던 {n}의 메모가 적혀 있다."],
+  ["#3a3a3a", "◇", "10.14", "손톱을 물어뜯다 상처 난 스케치북 귀퉁이. {n}의 옆모습만 빼곡하다."]
+];
+
+function gal() {
+  show(
+    '<div class="hd"><button type="button" class="bk" onclick="home()">‹</button><b>앨범 · ' + f("{n}") + '</b><span></span></div>' +
+    '<div class="tiles">' +
+      G.map(function (g, i) {
+        return '<button type="button" class="tile' + (g[1] === "▶" ? " vid" : "") + '" style="background:' + g[0] + '" onclick="cap(' + i + ')"><big>' + g[1] + '</big>' + g[2] + '</button>';
+      }).join("") +
+    '</div>' +
+    '<div class="sec">최근 삭제된 항목 (1) · 첫사랑 폴더</div>' +
+    '<div class="tiles" style="grid-template-columns:repeat(3,1fr)"><button type="button" class="tile del" style="background:#6b5a4a" onclick="cap(99)"><big>✕</big>영구 삭제됨</button></div>'
+  );
+}
+
+function cap(i) {
+  var t = i === 99
+    ? ["영구 삭제됨 · 6개월 전", "첫사랑의 사진은 이미 오래전에 지워졌다. 남은 건 대체품이라는 비겁한 핑계뿐이었다."]
+    : [G[i][2], G[i][3]];
+  var d = document.createElement("div");
+  d.className = "cap";
+  d.onclick = function () { d.remove(); };
+  d.innerHTML = '<small>' + t[0] + '</small>' + f(t[1]) + '<small>화면을 눌러 닫기</small>';
+  scr.appendChild(d);
+}
+
+// 8. 메모 (라이트 테마)
+var M = [
+  [
+    "{n}에 대하여",
+    "첫사랑과 다른 {n} 고유의 성정",
+    "시럽은 안 넣는다. 샷은 추가한다.<br>복숭아 알레르기. 겨울엔 손이 차갑다.<br>서운해도 쉽게 티 내지 않고 먼저 배려한다.<br>거짓말이 서툴러서 마음이 흔들리면 눈빛에 다 드러난다.<br><span class=rdmark>내가 사랑한 건 첫사랑의 잔상이 아니라, {n} 너 자체였다.</span>"
+  ],
+  [
+    "그 애 / {n}",
+    "비교 기록",
+    "<s>웃을 때 눈이 휘어진다 (같음)</s><br>커피 취향 (다름) · 사과하는 법 (다름)<br>서운함을 삼키는 태도 (다름) · 나를 보는 시선 (다름)<br>완전히 다른 사람이다. 나는 비겁해서 ‘대체품’이라는 말 뒤에 숨었다."
+  ],
+  [
+    "내가 저지른 잘못",
+    "어긴 횟수 · 반성 메모",
+    "1. 힘들어할 때 “예민하게 굴지 마”라고 책임을 돌린 것 (×7)<br>2. 정말 필요한 순간 “바쁘다”며 회피한 것 (×11)<br>3. 정민 앞에서 너를 대체재라고 가볍게 넘긴 것 <span class=rdmark>(돌이킬 수 없음)</span><br>4. {n}이 울지도 매달리지도 않게 된 뒤의 무게를 외면한 것"
+  ],
+  [
+    "이정민 (191cm · 의약연구원)",
+    "10년 친구 · 직진의 경고",
+    "어제 정민이가 뒷목을 만지며 짧게 한숨을 쉬더니 경고했다.<br>“네가 걔를 또 울리면, 10년 친구고 뭐고 내가 데려간다.”<br>넉넉한 후드티를 {n}에게 걸쳐주던 눈빛은 더 이상 연민이 아니었다."
+  ],
+  [
+    "미완성 · {n}에게",
+    "보내지 못한 사과",
+    "{n}, 네가 그날 바 문 앞에서 다 들었다는 걸 이제야 알았어.<br>내가 너무 이기적이고 계산적이었어. 변명하지 않을게.<br>네가 차갑게 선을 긋고 떠나면… <span class=rdmark>(손톱이 떨려서 더 이상 적지 못함)</span>"
+  ]
+];
+
+function memo() {
+  show(
+    '<div class="hd"><button type="button" class="bk" onclick="home()">‹</button><b>메모</b><span></span></div>' +
+    M.map(function (m, i) {
+      return '<button type="button" class="mrow" onclick="memoOpen(' + i + ')">' + f(m[0]) + '<small>' + f(m[1]) + '</small></button>';
+    }).join(""),
+    true
+  );
+}
+
+function memoOpen(i) {
+  show(
+    '<div class="hd"><button type="button" class="bk" onclick="memo()">‹</button><b>' + f(M[i][0]) + '</b><span></span></div>' +
+    '<div class="memo"><h4>' + f(M[i][0]) + '</h4><p>' + f(M[i][2]) + '</p></div>',
+    true
+  );
+}
+
+// 9. 캘린더 (4월)
+function cal() {
+  var c = "", i;
+  for (i = 0; i < 2; i++) c += "<span></span>";
+  for (i = 1; i <= 30; i++) {
+    c += '<span class="' + (i === 11 ? "t" : i === 12 ? "h" : "") + '">' + i + '</span>';
+  }
+  show(
+    '<div class="hd"><button type="button" class="bk" onclick="home()">‹</button><b>4월 · 2주년 전야</b><span></span></div>' +
+    '<div class="calg">' + c + '</div>' +
+    '<div class="ev"><b>4/12 11:00 2주년 반지 & 케이크 수령</b><small>2년 전 처음 만난 카페 · 예약 완료</small></div>' +
+    f('<div class="ev gone"><b>11/3 21:00 바 ‘늦은 밤’ 술자리</b><small>{n}이 서프라이즈로 왔다가 상처받고 돌아간 날</small></div>') +
+    '<div class="ev" style="border-color:#4a7fc0"><b>4/12 19:00 정민의 경고 메모</b><small>191cm 의약연구원 정민: “이제 걔 곁은 내가 지킨다”</small></div>' +
+    f('<div class="ev" style="border-color:#e0b46a"><b>4/12 20:00 (제목 없음)</b><small>메모: {n}이 이별을 통보하면 내 잘못을 온전히 인정해야 한다</small></div>')
+  );
+}
+
+// 10. 검색 기록
+function web() {
+  var H = [
+    ["사랑하는 사람한테 대체품이라고 말했을 때 용서받는 법", "오늘 03:12"],
+    ["서운하다고 말하던 연인이 갑자기 조용해졌을 때 심리", "오늘 03:40"],
+    ["손톱 물어뜯는 버릇 피 날 때 멈추는 법", "어제 02:15"],
+    ["의약 연구원 친구가 내 연인을 챙길 때", "어제 04:10 · 초조하게 검색"],
+    ["첫사랑 핑계 대다가 진짜 사랑 놓친 후회", "어제 01:30"],
+    ["2년 전 카페 기념일 선물 추천", "4/8"]
+  ];
+  show(
+    '<div class="hd"><button type="button" class="bk" onclick="home()">‹</button><b>검색 기록</b><span></span></div>' +
+    H.map(function (h) {
+      return '<div class="wb">' + h[0] + '<small>' + h[1] + '</small></div>';
+    }).join("") +
+    '<button type="button" class="sec" onclick="toast(\'시크릿 탭: 내가 사랑한 건 처음부터 ' + NAME + '이었어 — 지우지 못한 문장\')">시크릿 탭 1개 · 눌러서 힌트 보기</button>'
+  );
+}
+
+// 실시간 시계/배터리 및 상단 알림 배너
+var tkT = null;
+var tkN = 0;
+
+function startTick() {
+  if (tkT) return;
+  tkT = setInterval(function () {
+    tkN++;
+    var t = 23 * 60 + 47 + tkN;
+    var e = document.getElementById("clk");
+    var b = document.querySelector(".bat");
+    if (e) e.textContent = String(Math.floor(t / 60) % 24).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
+    if (b) b.textContent = Math.max(5, 14 - Math.floor(tkN / 2)) + "%";
+  }, 20000);
+
+  [
+    [11000, "이정민", "어디야. 걔 집 앞 편의점 불빛 아래에 걔 혼자 서 있어. 너 안 오면 내가 데려간다"],
+    [36000, "아틀리에 주얼리", "[수령 안내] 2주년 커플링 각인 완료 · 내일 11시 방문"],
+    [68000, "이정민", "10년 친구로서 마지막 경고다. 걔 또 울리면 다신 내 얼굴 볼 생각 마"],
+    [100000, "{n} ♡", "할 말이 있어. 내일 2년 전 처음 만난 그 카페에서 봐."]
+  ].forEach(function (x) {
+    setTimeout(function () {
+      banner(x[1], x[2]);
+    }, x[0]);
+  });
+}
+
+function banner(a, b) {
+  if (!unl) return;
+  sfx("msg");
+  try { navigator.vibrate(80); } catch (e) {}
+  var d = document.createElement("div");
+  d.className = "bnr";
+  d.innerHTML = "<b>" + f(a) + " · 지금</b>" + f(b);
+  d.onclick = function () { d.remove(); };
+  scr.appendChild(d);
+  setTimeout(function () {
+    d.classList.add("out");
+    setTimeout(function () { if (d.parentNode) d.remove(); }, 450);
+  }, 4500);
+}
+
+// 11. 엔딩 분기 (3종)
+var END = {
+  cut: {
+    k: "이별 통보 · 뼈저린 후회",
+    n: "후회 엔딩",
+    t: "당신은 울지도, 매달리지도 않고 담담히 한 줄을 남긴다. “우리 그만하자. 2주년 축하해, 변준현.” 폰을 내려놓고 현관을 나서는 순간, 화장실에서 나온 188cm의 준현이 셔츠 소매를 걷어 올린 채 화면을 보고 굳는다. 피가 배어 나온 손톱을 깨물며 뛰쳐나온 그의 앞을 191cm의 다부진 이정민이 가로막는다. “내가 잘못했어… 대체품 아니었어, 내가 사랑한 건 처음부터 {n}이었단 말이야!” 뒤늦게 자신의 잘못을 인정하며 무너지는 준현의 목소리에도, 당신은 선을 넘은 발걸음을 멈추지 않는다."
+  },
+  min: {
+    k: "정민에게 · 편의점 불빛 아래",
+    n: "정민 엔딩",
+    t: "당신은 폰을 내려놓고 밤공기 속 편의점 앞으로 향한다. 191cm의 듬직한 체격과 넉넉한 후드티 차림의 이정민이 당신을 보자마자 뒷목을 만지며 짧게 한숨을 내쉰다. 무뚝뚝하던 얼굴에 온기가 번지고, 말끝이 한 템포 부드러워진다. “…손 또 차갑네.” 정민은 말없이 자신의 외투를 걸쳐 주고, 의약 연구원답게 챙겨 온 따뜻한 온장고 음료와 약을 손에 쥐여 준다. “10년 친구 의리보다 네가 더 중요해졌어. 이제 그 상처 자리에 혼자 두지 않을게.”"
+  },
+  back: {
+    k: "침묵과 유예",
+    n: "쳇바퀴 엔딩",
+    t: "당신은 홈 화면으로 돌아가 폰을 잠그고 원래 자리에 내려놓는다. 화장실에서 나온 준현은 평소처럼 눈가에 나른한 주름을 접으며 다정하게 웃는다. “안 자고 뭐 했어? 내일 2주년이니까 일찍 자자.” 폰 속에는 차마 보내지 못한 임시 저장 세 개와 정민의 경고, 삭제된 술자리 일정이 그대로 남아 있다. 당신은 끝내 묻지 못했고, 그는 끝내 고백하지 못한 채 위태로운 내일을 맞는다."
+  }
+};
+
+function decide() {
+  show(
+    '<div class="endp">' +
+      '<h2>이제 어떻게 할까</h2>' +
+      '<p>배터리 5%. 화장실 문이 열리고 변준현이 나오는 소리가 들린다. 확인한 기록들을 품은 채, 당신은 어떤 선택을 하겠습니까?</p>' +
+    '</div>' +
+    '<div class="btns">' +
+      '<button type="button" onclick="end(\'cut\')">1. 울지 않고 담담하게 “우리 그만하자.” 이별을 통보한다 (후회 엔딩)</button>' +
+      '<button type="button" onclick="end(\'min\')">2. 폰을 내려놓고 편의점 앞 이정민에게 간다 (정민 엔딩)</button>' +
+      '<button type="button" onclick="end(\'back\')">3. 아무 일 없던 것처럼 잠그고 내려놓는다 (쳇바퀴 엔딩)</button>' +
+    '</div>'
+  );
+}
+
+function end(k) {
+  found[k] = 1;
+  try {
+    localStorage.setItem("phone_end_v3", JSON.stringify(found));
+  } catch (e) {}
+  var e = END[k];
+  sfx("stamp");
+  sfx("ok");
+  show(
+    '<div class="endp">' +
+      '<div class="stamp">' + e.n + '</div>' +
+      '<h2>' + e.k + '</h2>' +
+      '<p>' + f(e.t) + '</p>' +
+      '<p style="opacity:.58;font-size:12.5px;margin-top:12px">잡아낸 거짓말 ' + Object.keys(caught).length + '/6 · 둘러본 핵심 앱 ' + Object.keys(seen).length + '/6 · 수집한 엔딩 ' + Object.keys(found).length + '/3</p>' +
+    '</div>' +
+    '<div class="btns">' +
+      '<button type="button" onclick="decide()">다른 선택 하기</button>' +
+      '<button type="button" onclick="lock()">처음으로 돌아가기</button>' +
+    '</div>'
+  );
+}
+
+lock();
+</script>
+</body>
+</html>
